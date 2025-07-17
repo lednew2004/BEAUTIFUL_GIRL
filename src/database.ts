@@ -8,7 +8,7 @@ export const config: Knex.Config = {
     } : env.DATABASE_URL,
     useNullAsDefault: true,
     migrations: {
-        directory: "db/",
+        directory: "db/migrations",
         extension: "ts"
     },
 };
