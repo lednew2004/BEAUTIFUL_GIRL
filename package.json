@@ -9,8 +9,7 @@
   "scripts": {
     "dev": "tsx watch src/app.ts",
     "knex": "tsx node_modules/knex/bin/cli.js",
-    "tsup": "tsup src",
-    "build": "node dist/app.js"
+    "build": "tsup src"
   },
   "keywords": [],
   "author": "",
