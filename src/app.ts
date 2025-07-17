@@ -10,6 +10,6 @@ app.register(fastifyCors, { origin: "*" });
 app.register(agendaRoutes, { prefix: "agenda" });
 
 app.listen({
-    host: ("RENDER " in process.env) ? "0.0.0.0" : "localhost",
+    host: ("RENDER" in process.env) ? "0.0.0.0" : "localhost",
     port: env.PORT
 }).then(() => { console.log(`Server running in PORT ${env.PORT}`) })
