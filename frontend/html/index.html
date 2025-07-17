@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>luxYasmim</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <h1 class="shiny-text">lux Yasmim</h1>
+
+        <div class="social-links">
+            <a href="https://instagram.com/usuariodainstagram" target="_blank" aria-label="Instagram">
+                <img src="./assets/instagram.svg" alt="Instagram" />
+            </a>
+        </div>
+    </header>
+
+    <nav class="main-sections">
+        <section class="section-box active" data-section="marcar">
+            <i class="bi bi-calendar-date"></i>
+            Agendar Horário
+        </section>
+        <section class="section-box" data-section="historico" id="historico-section">
+            <i class="bi bi-clock-history"></i>
+            Histórico
+        </section>
+
+        <section class="section-box" data-section="feedbacks">Feedbacks</section>
+    </nav>
+
+    <main id="main-content" class="main-content">
+        <!-- Conteúdo dinâmico aparece aqui -->
+    </main>
+
+    <!-- Modal de Horários -->
+    <div id="modalHorarios" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeModal" class="close-btn" aria-label="Fechar modal">&times;</button>
+            <h2>Horários disponíveis</h2>
+            <div id="horariosCards" class="horarios-cards"></div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/scroll.js"></script>
+</body>
+
+</html>
