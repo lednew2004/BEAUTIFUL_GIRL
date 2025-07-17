@@ -66,6 +66,12 @@ body {
 }
 
 /* Links sociais */
+
+.social-links {
+    display: flex;
+    flex-direction: row;
+}
+
 .social-links a {
     margin-left: 1rem;
 }
