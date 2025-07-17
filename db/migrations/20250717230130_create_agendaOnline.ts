@@ -5,7 +5,14 @@ export async function up(knex: Knex): Promise<void> {
         table.uuid("id").primary();
         table.string("clienteNome").notNullable();
         table.string("contato", 20).notNullable();
-        // Não inclua relacionamentos ainda, só os campos simples
+
+        table.uuid("servico_id").notNullable()
+            .references("id").inTable("servicos")
+            .onDelete("CASCADE");
+
+        table.uuid("horario_id").notNullable()
+            .references("id").inTable("horarios")
+            .onDelete("CASCADE");
     });
 }
 

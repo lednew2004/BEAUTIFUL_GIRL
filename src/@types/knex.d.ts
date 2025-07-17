@@ -1,3 +1,5 @@
+// src/types/knex.d.ts ou onde estiver seu arquivo de tipos
+
 import { knex } from "../database";
 
 declare module "knex/types/tables" {
@@ -19,9 +21,9 @@ declare module "knex/types/tables" {
 
         horarios: {
             id: string;
-            data: string; // ou Date se estiver usando date real
+            data: string;  // data real
             dia: string;
-            hora: string; // ou Date se estiver usando time real
+            hora: string;  // hora real
         };
     }
 }

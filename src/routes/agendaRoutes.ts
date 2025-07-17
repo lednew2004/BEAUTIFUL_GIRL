@@ -7,7 +7,6 @@ export async function agendaRoutes(app: FastifyInstance) {
 
     app.get("/agendaOnline", async () => {
         const agenda = await knex("agendaOnline").select();
-
         return agenda;
     });
 
@@ -32,7 +31,6 @@ export async function agendaRoutes(app: FastifyInstance) {
         return historico;
     });
 
-
     app.post('/agendaOnline', async (request, reply) => {
         const bodySchema = z.object({
             clienteNome: z.string(),
@@ -54,11 +52,9 @@ export async function agendaRoutes(app: FastifyInstance) {
         reply.status(201).send({ message: 'Agendamento realizado!' });
     });
 
-
     app.get("/servicos", async () => {
-        const agenda = await knex("servicos").select();
-
-        return agenda;
+        const servicos = await knex("servicos").select();
+        return servicos;
     });
 
     app.post("/servicos", async (request, reply) => {
@@ -66,8 +62,7 @@ export async function agendaRoutes(app: FastifyInstance) {
             nameService: z.string(),
             duration: z.string(),
             valor: z.number()
-
-        })
+        });
 
         const { nameService, duration, valor } = bodySchema.parse(request.body);
 
@@ -81,7 +76,6 @@ export async function agendaRoutes(app: FastifyInstance) {
         return reply.status(201).send();
     });
 
-
     app.get("/horarios/disponiveis", async () => {
         const horariosLivres = await knex("horarios")
             .leftJoin("agendaOnline", "horarios.id", "agendaOnline.horario_id")
@@ -93,11 +87,10 @@ export async function agendaRoutes(app: FastifyInstance) {
 
     app.post("/horarios", async (request, reply) => {
         const bodySchema = z.object({
-            data: z.string(),
+            data: z.string().datetime(), // validador para string datetime ISO
             dia: z.string(),
-            hora: z.string()
-
-        })
+            hora: z.string() // Se quiser, pode usar z.string().regex(...) para validar formato de hora
+        });
 
         const { data, dia, hora } = bodySchema.parse(request.body);
 
@@ -115,5 +108,4 @@ export async function agendaRoutes(app: FastifyInstance) {
         await knex("horarios").del(); // Apaga todos os registros da tabela
         return reply.status(200).send({ message: "Todos os agendamentos foram apagados." });
     });
-
-};
+}
