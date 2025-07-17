@@ -87,7 +87,7 @@ export async function agendaRoutes(app: FastifyInstance) {
 
     app.post("/horarios", async (request, reply) => {
         const bodySchema = z.object({
-            data: z.string().datetime(), // validador para string datetime ISO
+            data: z.string(), // validador para string datetime ISO
             dia: z.string(),
             hora: z.string() // Se quiser, pode usar z.string().regex(...) para validar formato de hora
         });

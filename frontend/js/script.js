@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // 🔄 Verifica se já agendou e direciona automaticamente
     if (nome && contato) {
         try {
-            const res = await fetch(`http://localhost:2020/agenda/agenda/historico/${contato}`);
+            const res = await fetch(`https://agenda-api-j8ue.onrender.com/agenda/agenda/historico/${contato}`);
             const agendamentos = await res.json();
             if (Array.isArray(agendamentos) && agendamentos.length > 0) {
                 activateSection("historico");
@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     async function loadServicos() {
         try {
-            const res = await fetch("http://localhost:2020/agenda/servicos");
+            const res = await fetch("https://agenda-api-j8ue.onrender.com/agenda/servicos");
             const servicos = await res.json();
             mainContent.innerHTML = "";
 
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     async function loadHorarios() {
         try {
-            const res = await fetch("http://localhost:2020/agenda/horarios/disponiveis");
+            const res = await fetch("https://agenda-api-j8ue.onrender.com/agenda/horarios/disponiveis");
             const horarios = await res.json();
 
             horariosCardsContainer.innerHTML = "";
@@ -159,7 +159,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         };
 
         try {
-            const res = await fetch("http://localhost:2020/agenda/agendaOnline", {
+            const res = await fetch("https://agenda-api-j8ue.onrender.com/agenda/agendaOnline", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(body),
@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         try {
-            const res = await fetch(`http://localhost:2020/agenda/agenda/historico/${contato}`);
+            const res = await fetch(`https://agenda-api-j8ue.onrender.com/agenda/agenda/historico/${contato}`);
             const historico = await res.json();
 
             if (!historico.length) {
