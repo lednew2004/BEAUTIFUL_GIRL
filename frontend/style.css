@@ -232,7 +232,7 @@ body {
 .horario-card {
     background-color: #f8f1ec;
     border-radius: 8px;
-    padding: 1rem 1.2rem;
+    padding: 1.3rem 1.2rem;
     box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.12);
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -261,4 +261,42 @@ body {
     box-shadow: 0 2px 7px rgba(0, 0, 0, 0.15);
     font-size: 0.95rem;
     line-height: 1.4;
+}
+
+/* Botão de login no topo */
+.login-btn {
+    background-color: #d8c3b1;
+    border: none;
+    padding: 8px 14px;
+    margin-left: 1rem;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #3e3e3e;
+    cursor: pointer;
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.login-btn:hover {
+    background-color: #cbb6a5;
+    transform: translateY(-2px);
+}
+
+.login-btn-modal {
+    background-color: #d8c3b1;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #3e3e3e;
+    cursor: pointer;
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.login-btn-modal:hover {
+    background-color: #cbb6a5;
+    transform: translateY(-2px);
 }

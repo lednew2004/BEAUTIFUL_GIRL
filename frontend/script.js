@@ -72,6 +72,14 @@ document.addEventListener("DOMContentLoaded", async () => {
                 `;
 
                 card.addEventListener("click", () => {
+                    const nome = localStorage.getItem("cliente_nome");
+                    const contato = localStorage.getItem("cliente_telefone");
+
+                    if (!nome || !contato) {
+                        showLoginRequired();
+                        return;
+                    }
+
                     selectedService = servico;
                     document.querySelectorAll(".servico-card").forEach((c) =>
                         c.classList.remove("selected")
@@ -135,6 +143,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         modal.classList.add("hidden");
     }
 
+    function showLoginRequired() {
+        horariosCardsContainer.innerHTML = `
+            <p style="margin-bottom: 1rem;">Você precisa fazer login antes de agendar.</p>
+            <button class="login-btn-modal" onclick="window.location.href='login.html'">Ir para login</button>
+        `;
+        openModal();
+    }
+
     async function confirmAgendamento(horarioId) {
         const nome = localStorage.getItem("cliente_nome");
         const contato = localStorage.getItem("cliente_telefone");
@@ -168,7 +184,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (res.ok) {
                 alert(`Agendamento confirmado para ${nome}!`);
                 closeModal();
-                activateSection("historico"); // Mostra histórico após agendar
+                activateSection("historico");
             } else {
                 throw new Error("Falha ao agendar");
             }
