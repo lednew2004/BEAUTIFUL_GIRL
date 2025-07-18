@@ -105,7 +105,7 @@ export async function agendaRoutes(app: FastifyInstance) {
     });
 
     app.delete("/agendaOnline/limpar", async (request, reply) => {
-        await knex("horarios").del(); // Apaga todos os registros da tabela
+        await knex("agendaOnline").del(); // Apaga todos os registros da tabela
         return reply.status(200).send({ message: "Todos os agendamentos foram apagados." });
     });
 }
