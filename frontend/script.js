@@ -231,7 +231,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     <p><strong>Data:</strong> ${dataFormatada} (${agendamento.dia})</p>
                     <p><strong>Hora:</strong> ${horaFormatada}</p>
                     <p><strong>Serviço:</strong> ${agendamento.nameService}</p>
-                    <p><strong>Valor:</strong> R$ ${Number(agendamento.valor).toFixed(2)}</p>
+                    <p><strong>Valor:</strong> R$ ${Number(agendamento.valor).toFixed(2).replace(".", ",")}</p>
                 `;
 
                 container.appendChild(card);
