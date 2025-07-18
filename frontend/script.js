@@ -1,3 +1,12 @@
+function showLoader() {
+    document.getElementById("loader").classList.remove("hidden");
+}
+
+function hideLoader() {
+    document.getElementById("loader").classList.add("hidden");
+}
+
+
 document.addEventListener("DOMContentLoaded", async () => {
     const sections = document.querySelectorAll(".section-box");
     const mainContent = document.getElementById("main-content");
@@ -55,6 +64,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     async function loadServicos() {
+        showLoader()
         try {
             const res = await fetch("https://agenda-api-j8ue.onrender.com/agenda/servicos");
             const servicos = await res.json();
@@ -94,10 +104,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         } catch (err) {
             mainContent.innerHTML = "<p>Erro ao carregar serviços.</p>";
             console.error(err);
+        } finally {
+            hideLoader()
         }
     }
 
     async function loadHorarios() {
+        showLoader()
         try {
             const res = await fetch("https://agenda-api-j8ue.onrender.com/agenda/horarios/disponiveis");
             const horarios = await res.json();
@@ -132,6 +145,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         } catch (err) {
             horariosCardsContainer.innerHTML = "<p>Erro ao carregar os horários.</p>";
             console.error(err);
+        } finally {
+            hideLoader()
         }
     }
 
