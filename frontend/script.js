@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                 card.innerHTML = `
                     <div class="servico-title">${servico.nameService}</div>
-                    <div class="servico-info">Valor: R$ ${Number(servico.valor).toFixed(2)}</div>
+                    <div class="servico-info">Valor: R$ ${Number(servico.valor).toFixed(2).replace(".", ",")}</div>
                     <div class="servico-info">Duração: ${servico.duration}</div>
                 `;
 
