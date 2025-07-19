@@ -108,4 +108,15 @@ export async function agendaRoutes(app: FastifyInstance) {
         await knex("agendaOnline").del(); // Apaga todos os registros da tabela
         return reply.status(200).send({ message: "Todos os agendamentos foram apagados." });
     });
+
+
+    app.delete("/:id", async (request, reply) => {
+        const paramsSchema = z.object({
+            id: z.string()
+        });
+
+        const { id } = paramsSchema.parse(request.params);
+        await knex("agendaOnline").where("id", id).del(); // Apaga todos os registros da tabela
+        return reply.status(200).send({ message: "agendamento apagado." });
+    });
 }
